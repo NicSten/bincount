@@ -1,6 +1,5 @@
 project: {name: BinCount, codename: BinCount, client: Workshop inventory}
 pricing: {target_retail_usd: 98, volume: 1000, landed_factor: 1.12, channels: {direct: 0.50, retail: 0.33}}
-power: {}
 scale: {capacity_g: 5000, dead_max_g: 700, cell_g: 10000, mv_v: 1, excitation: 3.3, bits: 24, gain: 128, hz: 10, noise_nv: 50, window: 8, span_g: 1.5, sample: 25, cal_g: 1000, min_g: 2, nominal_g: 4, cv: 0.005, count: 100, trials: 10000, seed: 73, exact_min: 0.95, settle_s: 2}
 battery: {mah: 2000, usable: 0.8, charge_ma: 400, hours: 8}
 ui: {oled: [128,64], buttons: 3, address: 60, i2c_hz: 400000}
@@ -9,3 +8,12 @@ budgets:
   - {name: HX711 clocks/s, need: 250, limit: 10000, source: HX711 Fig 2 T3 max 50 us with equal low interval}
   - {name: ADC differential mV, need: 1.881, limit: 12.89, source: HX711 full scale 0.5 AVDD/gain}
   - {name: supply peak A, need: 0.55, limit: 1, source: converter procurement minimum pending bench}
+power:
+  supply_v: 3.7
+  budget_w: 0.74
+  converter_efficiency: 0.85
+  loads:
+    - {name: ESP32, w: 0.33, basis: 100 mA continuous allowance radio disabled}
+    - {name: OLED, w: 0.132, basis: 40 mA all pixels allowance}
+    - {name: ADC and bridge, w: 0.0396, basis: 12 mA including minimum 350 ohm bridge}
+    - {name: overhead, w: 0.033, basis: 10 mA pullups leakage and controls}
