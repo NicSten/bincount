@@ -1,1 +1,15 @@
 subsystem,item,part,qty,qty_basis,unit_usd,price_basis,source,inventory_id,note
+Sense,Bridge,10kg single point,1,one platform,7.50,estimate OEM allowance,,cell-10kg,confirm corner load
+Sense,ADC,HX711,1,one bridge,0.85,estimate IC allowance,,hx711-33,bench breakout only
+Logic,Controller,ESP32-WROOM-32E,1,one system,3.60,estimate module allowance,,esp32-devkitc-v4,bench equivalent
+UI,OLED,SSD1306 128x64,1,one panel,3.20,estimate module allowance,,oled-12864,I2C
+UI,Key,NO tactile,3,one per action,0.15,estimate switch allowance,,button-no,with cap
+Power,Battery,protected 1S NTC,1,one pack,5.20,estimate pack allowance,,pack-2ah,2 Ah
+Power,USB-C and charger,BQ24074 circuit,1,one charge path,1.90,estimate populated circuit,,charger-typec,includes CC and ESD
+Power,Regulator and switch,TPS63070 circuit,1,one rail,2.20,estimate populated circuit,,buckboost-33,includes inductor
+Logic,PCB and passives,2 layer,1,one carrier,1.80,estimate small panel PCB,,,excludes power circuits
+Mechanical,Tray and shell,molded ABS,1,one set,3.40,estimate molding allowance,,,tooling excluded
+Mechanical,Plate and mounting,aluminum kit,1,one set,3.10,estimate cut stock,,,feet spacers and screws
+Assembly,Harness,wire and connectors,1,one set,1.10,estimate crimp set,,,includes pack lead
+Assembly,Labor,assembly and calibration,1,9 min at $20 per hour,3,estimate labor,,,production fixture
+Assembly,Packaging,carton,1,one shipment,1.20,estimate carton,,,insert included
