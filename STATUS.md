@@ -18,3 +18,4 @@ Checks mark local deliverables. Open gates are tracked separately.
 Open gates • Supplier pages blocked. Market comparisons need live prices and the production BOM is entirely estimated. No physical build or purchase. Verify corner load and runtime before release. Inventory recorded separately on the bincount-inventory branch. Assumptions in docs/01. Decisions for the next phase include channel and validation spend.
 
 - [x] 12 Audit six findings and correct overload, ADC framing and demo sampling · `docs/10-design-audit.md`
+- [x] 13 Publish prototype decision and reproducibility guide · `README.md,docs/00-one-pager.md`
