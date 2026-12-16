@@ -6,3 +6,4 @@ Checks mark local deliverables. Open gates are tracked separately.
 - [x] 01 Set acceptance assumptions · `docs/01-client-brief.md`
 - [x] 02 Document ADC evidence and unresolved market pricing · `docs/07-market-research.md`
 - [x] 03 Trace user and derived requirements · `docs/02-requirements.md`
+- [x] 04 Budget bridge and display interfaces · `docs/03-system-design.md`
