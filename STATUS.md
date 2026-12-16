@@ -3,3 +3,4 @@ Checks mark local deliverables. Open gates are tracked separately.
 2026-12-15 • ESP32 counting scale, precision bridge converter, OLED, sample, tare, calibration, 5 kg, USB-C battery, removable tray, below USD 99. No purchases authorized.
 
 - [x] 00 Initialize constraints and local gates · `design/params.yaml`
+- [x] 01 Set acceptance assumptions · `docs/01-client-brief.md`
