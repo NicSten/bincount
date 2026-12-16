@@ -4,3 +4,4 @@ PyYAML
 cadquery
 matplotlib
 trimesh
+numba

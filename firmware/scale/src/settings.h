@@ -1,0 +1,22 @@
+#pragma once
+constexpr auto BC_CAPACITY_G = 5000;
+constexpr auto BC_DEAD_MAX_G = 700;
+constexpr auto BC_CELL_G = 10000;
+constexpr auto BC_MV_V = 1;
+constexpr auto BC_EXCITATION = 3.3;
+constexpr auto BC_BITS = 24;
+constexpr auto BC_GAIN = 128;
+constexpr auto BC_HZ = 10;
+constexpr auto BC_NOISE_NV = 50;
+constexpr auto BC_WINDOW = 8;
+constexpr auto BC_SPAN_G = 1.5;
+constexpr auto BC_SAMPLE = 25;
+constexpr auto BC_CAL_G = 1000;
+constexpr auto BC_MIN_G = 2;
+constexpr auto BC_NOMINAL_G = 4;
+constexpr auto BC_CV = 0.005;
+constexpr auto BC_COUNT = 100;
+constexpr auto BC_TRIALS = 10000;
+constexpr auto BC_SEED = 73;
+constexpr auto BC_EXACT_MIN = 0.95;
+constexpr auto BC_SETTLE_S = 2;

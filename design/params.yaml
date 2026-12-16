@@ -17,3 +17,4 @@ power:
     - {name: OLED, w: 0.132, basis: 40 mA all pixels allowance}
     - {name: ADC and bridge, w: 0.0396, basis: 12 mA including minimum 350 ohm bridge}
     - {name: overhead, w: 0.033, basis: 10 mA pullups leakage and controls}
+pins: {DATA_PIN: 32, CLOCK_PIN: 33, SDA_PIN: 21, SCL_PIN: 22, TARE: 25, SAMPLE_PIN: 26, CAL: 27}
