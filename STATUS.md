@@ -14,3 +14,7 @@ Checks mark local deliverables. Open gates are tracked separately.
 - [x] 09 Implement and compile ESP32 bench firmware · `firmware/scale/src/main.cpp`
 - [x] 10 Export collision-checked solids, renders and animated media · `cad/out/bincount.step,assets/lift.gif`
 - [x] 11 Generate bench nets and bring-up sequence · `docs/08-bench-wiring.md,docs/wiring/bench.png`
+
+Open gates • Supplier pages blocked. Market comparisons need live prices and the production BOM is entirely estimated. No physical build or purchase. Verify corner load and runtime before release. Inventory recorded separately on the bincount-inventory branch. Assumptions in docs/01. Decisions for the next phase include channel and validation spend.
+
+- [x] 12 Audit six findings and correct overload, ADC framing and demo sampling · `docs/10-design-audit.md`

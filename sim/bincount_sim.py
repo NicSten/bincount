@@ -10,8 +10,8 @@ n,m,w=s['count'],s['sample'],s['window']
 fs=2**(s['bits']-1)
 k=fs*2*s['gain']*s['mv_v']/1000/s['cell_g']
 noise=s['noise_nv']*1e-9*fs*2*s['gain']/s['excitation']
-def read(mass):
-    raw=(mass[...,None]+500)*k+rng.normal(0,noise,(*mass.shape,w))
+def read(mass,width=w):
+    raw=(mass[...,None]+s["dead_g"])*k+rng.normal(0,noise,(*mass.shape,width))
     codes=np.clip(raw.round(),-fs,fs-1)
     return codes.mean(-1),np.ptp(codes,axis=-1)/k
 def trial(cv,size):
@@ -19,7 +19,7 @@ def trial(cv,size):
     zero,teach,total=np.zeros(size),pieces[:,:m].sum(1),pieces.sum(1)
     (z,a,b),spread=read(np.stack((zero,teach,total)))
     valid=(spread<=s['span_g']).all(0)
-    count=np.rint((b-z)*m/(a-z))
+    count=np.floor((b-z)*m/(a-z)+0.5)
     return np.mean(valid & (count==n)),np.mean(~valid),np.percentile(abs(count-n),95)
 if __name__=='__main__':
     print('CV,exact_fraction,unstable_fraction,p95_absolute_error_pcs')
@@ -33,7 +33,7 @@ if __name__=='__main__':
     history=[]
     for t in range(80):
         q=0 if t<15 else m if t<34 else min(n,m+(t-33)*3)
-        values,_=read(np.array(float(q*s['nominal_g'])))
+        values,_=read(np.array(float(q*s["nominal_g"])),1)
         history.append(values)
         stable=len(history)>=w and np.ptp(history[-w:])<s['span_g']*k
         if t==12: zero=np.mean(history[-w:])

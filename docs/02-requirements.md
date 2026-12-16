@@ -12,3 +12,8 @@
 |E-1|Signal|ESP32, single point cell, 24-bit HX711|Resolve small bridge changes|Read raw codes and check polarity|
 |E-2|Battery|USB-C recharge and ≥8 h active|Cover one work shift|Discharge at full brightness then recharge both plug orientations|
 |E-3|Fault|Suppress counts on ADC timeout or overload|Avoid stale inventory entries|Unplug ADC and inject 5001 g equivalent|
+|S-4|Span check|2 kg within ±2 g before teach|Reject incorrect calibration mass|Host wrong-span vector and bench standard|
+|E-4|Reference integrity|No re-tare beyond ±2 g from original empty baseline|Loaded zero masks overload|Host 4 kg re-tare then 6 kg|
+|E-5|ADC framing|DOUT high after 25 clocks, fault after 600 ms without ready|Detect stuck data lines|Fake GPIO and bench disconnect|
+
+S-4, E-4 and E-5 added by design audit 2026-12-15.

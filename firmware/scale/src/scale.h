@@ -4,7 +4,15 @@
 #include <algorithm>
 struct Scale {
   double codes[BC_WINDOW]={}, zero=0, slope=0, piece=0, mean=0;
-  bool tared=false;
+  bool tared=false, verified=false;
+  double baseline=0;
+  bool overload() const {
+    return slope && ((mean-baseline)/slope>BC_CAPACITY_G || grams()>BC_CAPACITY_G);
+  }
+  bool verify(){
+    verified=stable() && slope && std::abs(grams()-BC_VERIFY_G)<=BC_TOLERANCE_G;
+    return verified;
+  }
   int index=0, filled=0;
   void resetWindow(){filled=index=0;}
   bool add(long value){
@@ -24,25 +32,27 @@ struct Scale {
   }
   double grams() const{return slope?(mean-zero)/slope:0;}
   bool tare(){
-    if(!stable() || grams()>BC_CAPACITY_G) return false;
+    if(!stable() || overload()) return false;
+    if(tared && (!verified || std::abs((mean-baseline)/slope)>BC_TOLERANCE_G)) return false;
+    if(!tared) baseline=mean;
     zero=mean; piece=0; tared=true;
     return true;
   }
   bool calibrate(){
-    if(!stable() || !tared) return false;
+    if(!stable() || !tared || slope) return false;
     double gain=(mean-zero)/BC_CAL_G;
     if(gain<150 || gain>280) return false;
     slope=gain; piece=0; return true;
   }
   bool teach(){
     piece=0;
-    if(!stable() || !tared || !slope || grams()>BC_CAPACITY_G ||
+    if(!stable() || !tared || !verified || overload() ||
        grams()<BC_MIN_G*BC_SAMPLE) return false;
     piece=grams()/BC_SAMPLE;
     return true;
   }
   int count(){
-    if(!stable() || !piece || grams()>BC_CAPACITY_G || grams()<-0.5) return -1;
+    if(!stable() || !piece || !verified || overload() || grams()<-0.5) return -1;
     return std::lround(std::max(0.0,grams())/piece);
   }
 };
@@ -52,6 +62,8 @@ inline bool selfTest(){
   if(!a.tare()) return false;
   for(int i=0;i<BC_WINDOW;i++) a.add(215500);
   if(!a.calibrate()) return false;
+  for(int i=0;i<BC_WINDOW;i++) a.add(430500);
+  if(!a.verify()) return false;
   for(int i=0;i<BC_WINDOW;i++) a.add(22000);
   if(!a.teach()) return false;
   for(int i=0;i<BC_WINDOW;i++) a.add(86500);

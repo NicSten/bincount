@@ -4,3 +4,5 @@ Lift-off tray → aluminum carrier → 10 kg single-point bridge → HX711 A128 
 At 5.7 kg gross and nominal 1 mV/V sensitivity the signal is 1.881 mV. With ±12.89 mV range expect 215 counts/g. Tare subtracts a stable eight-reading mean. A known kilogram sets the slope. Teach stores net grams divided by 25. Round net divided by that mean only after the eight-reading spread falls below 1.5 g. A teach error of 0.5% moves a count of 100 by about half a piece. Larger batches need tighter sorting.
 
 At most 1200 bytes per OLED redraw including addressing × 9 clocks × 10 Hz uses 27% at 400 kHz. HX711 needs 25 pulses per conversion. Timing limits apply to individual pulses even with low average use. Measure on the bench. Button inputs go to ground with pull-ups. See wiring for rail isolation.
+
+After initial tare press CAL with 1 kg, then CAL with an independent 2 kg check. Any reading beyond ±2 g of the check blocks teaching. Reset to recalibrate. Subsequent tare is limited to ±2 g from the initial empty tray baseline. DOUT must return high at clock 25. Missing ready for 600 ms resets the scale session.

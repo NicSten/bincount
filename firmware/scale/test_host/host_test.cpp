@@ -1,13 +1,30 @@
 #include "../src/scale.h"
 #include <cassert>
+#include "../src/adc.h"
+struct Fake {
+  int clocks=0; bool stuck=false;
+  bool data(){return !stuck && (clocks==1 || clocks==24 || clocks==25);}
+  void clock(bool hi){clocks+=hi;}
+};
 int main(){
+  Fake bus; long raw;
+  assert(readFrame(bus,raw) && raw==-8388607 && bus.clocks==25);
+  assert(!readFrame(bus,raw));
+  bus.stuck=true; assert(!readFrame(bus,raw));
   assert(selfTest());
   Scale s;
   auto fill=[&](long g){for(int i=0;i<BC_WINDOW;i++) s.add(g*215);};
   assert(!s.tare() && !s.teach());
   fill(0);assert(s.tare() && !s.calibrate());
   fill(-1000);assert(!s.calibrate());
+  fill(800);assert(s.calibrate());
+  fill(2000);assert(!s.verify() && !s.teach());
+  s=Scale();fill(0);assert(s.tare());
   fill(1000);assert(s.calibrate());
+  fill(1600);assert(!s.verify() && !s.teach());
+  fill(2000);assert(s.verify());
+  fill(4000);assert(!s.tare());
+  fill(6000);assert(s.count()==-1 && s.overload());
   fill(49);assert(!s.teach());
   fill(50);assert(s.teach());
   fill(5000);assert(s.count()==2500);

@@ -1,6 +1,6 @@
 project: {name: BinCount, codename: BinCount, client: Workshop inventory}
 pricing: {target_retail_usd: 98, volume: 1000, landed_factor: 1.12, channels: {direct: 0.50, retail: 0.33}}
-scale: {capacity_g: 5000, dead_max_g: 700, cell_g: 10000, mv_v: 1, excitation: 3.3, bits: 24, gain: 128, hz: 10, noise_nv: 50, window: 8, span_g: 1.5, sample: 25, cal_g: 1000, min_g: 2, nominal_g: 4, cv: 0.005, count: 100, trials: 10000, seed: 73, exact_min: 0.95, settle_s: 2}
+scale: {capacity_g: 5000, dead_max_g: 700, cell_g: 10000, mv_v: 1, excitation: 3.3, bits: 24, gain: 128, hz: 10, noise_nv: 50, window: 8, span_g: 1.5, sample: 25, cal_g: 1000, verify_g: 2000, tolerance_g: 2, timeout_ms: 600, dead_g: 500, min_g: 2, nominal_g: 4, cv: 0.005, count: 100, trials: 10000, seed: 73, exact_min: 0.95, settle_s: 2}
 battery: {mah: 2000, usable: 0.8, charge_ma: 400, hours: 8}
 ui: {oled: [128,64], buttons: 3, address: 60, i2c_hz: 400000}
 budgets:
