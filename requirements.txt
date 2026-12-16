@@ -1,0 +1,6 @@
+numpy
+Pillow
+PyYAML
+cadquery
+matplotlib
+trimesh

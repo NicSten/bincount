@@ -10,3 +10,4 @@ Checks mark local deliverables. Open gates are tracked separately.
 - [x] 05 Model landed cost by channel · `bom/bom.csv,docs/05-bom-and-cost.md`
 - [x] 06 Bound active runtime and charging losses · `docs/04-power-budget.md`
 - [x] 07 Rank release risks and first tests · `docs/06-risks-and-open-questions.md`
+- [x] 08 Simulate quantization and lot variation · `sim/results.csv,assets/demo.gif`
