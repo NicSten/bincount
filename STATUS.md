@@ -9,3 +9,4 @@ Checks mark local deliverables. Open gates are tracked separately.
 - [x] 04 Budget bridge and display interfaces · `docs/03-system-design.md`
 - [x] 05 Model landed cost by channel · `bom/bom.csv,docs/05-bom-and-cost.md`
 - [x] 06 Bound active runtime and charging losses · `docs/04-power-budget.md`
+- [x] 07 Rank release risks and first tests · `docs/06-risks-and-open-questions.md`
