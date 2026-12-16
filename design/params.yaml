@@ -18,3 +18,52 @@ power:
     - {name: ADC and bridge, w: 0.0396, basis: 12 mA including minimum 350 ohm bridge}
     - {name: overhead, w: 0.033, basis: 10 mA pullups leakage and controls}
 pins: {DATA_PIN: 32, CLOCK_PIN: 33, SDA_PIN: 21, SCL_PIN: 22, TARE: 25, SAMPLE_PIN: 26, CAL: 27}
+# Cartesian part envelopes [width, depth, height, center x, center y, bottom z] mm
+mechanical:
+  wall: 3
+  radius: 9
+  hole_r: 2.7
+  bolt_x: [-72,-58,28,42]
+  keys: [2,30,58]
+  key_r: 8
+  parts:
+    shell: [190,200,32,0,0,0]
+    lid: [190,200,3,0,0,32]
+    beam: [130,16,20,-15,25,9]
+    anchor: [28,20,6,-65,25,3]
+    riser: [28,20,12,35,25,29]
+    plate: [150,110,4,0,25,41]
+    tray: [160,120,22,0,25,45]
+    board: [154,44,14,0,-68,8]
+    battery: [65,40,11,0,70,6]
+    screen: [28,28,9,-40,-68,22]
+    socket: [10,10,4,40,-95,10]
+  cuts:
+    riser: [34,26,8,35,25,30]
+    screen: [26,16,8,-40,-68,30]
+    socket: [14,14,8,40,-97,8]
+  posts: [[-85,-82],[85,-82],[-85,82],[85,82]]
+  mounts: [[-71,-84],[71,-84],[-71,-52],[71,-52]]
+  bosses: [5,2.1,1.7]
+  lip: [152,112,3,0,25,42]
+fits:
+  - {name: PCB X, part_mm: 154, space_mm: 184, clearance_mm: 2}
+  - {name: PCB Y, part_mm: 44, space_mm: 54, clearance_mm: 2}
+  - {name: PCB Z, part_mm: 14, space_mm: 24, clearance_mm: 2}
+  - {name: battery X, part_mm: 65, space_mm: 90, clearance_mm: 3}
+  - {name: battery Y, part_mm: 40, space_mm: 48, clearance_mm: 3}
+  - {name: battery Z, part_mm: 11, space_mm: 26, clearance_mm: 3}
+  - {name: beam X, part_mm: 130, space_mm: 150, clearance_mm: 2}
+  - {name: beam Y, part_mm: 16, space_mm: 28, clearance_mm: 2}
+  - {name: beam Z, part_mm: 20, space_mm: 26, clearance_mm: 2}
+  - {name: USB X, part_mm: 10, space_mm: 14, clearance_mm: 1}
+  - {name: USB Y, part_mm: 4, space_mm: 8, clearance_mm: 1}
+  - {name: display active X, part_mm: 22, space_mm: 26, clearance_mm: 1}
+  - {name: display active Y, part_mm: 12, space_mm: 16, clearance_mm: 1}
+  - {name: riser X, part_mm: 28, space_mm: 34, clearance_mm: 2}
+  - {name: riser Y, part_mm: 20, space_mm: 26, clearance_mm: 2}
+  - {name: key X, part_mm: 16, space_mm: 18, clearance_mm: 0.5}
+  - {name: tray seat X, part_mm: 150, space_mm: 152, clearance_mm: 0.75}
+  - {name: tray seat Y, part_mm: 110, space_mm: 112, clearance_mm: 0.75}
+  - {name: tray on deck X, part_mm: 160, space_mm: 190, clearance_mm: 4}
+  - {name: tray on deck Y, part_mm: 120, space_mm: 130, clearance_mm: 4}

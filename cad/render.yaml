@@ -1,0 +1,154 @@
+views:
+- azim: -62
+  elev: 36
+  out: assets/assembly.png
+  parts:
+  - color: &id001
+    - 0.14
+    - 0.21
+    - 0.29
+    stl: cad/out/shell.stl
+  - color: &id007
+    - 0.22
+    - 0.32
+    - 0.4
+    stl: cad/out/lid.stl
+  - color: &id002
+    - 0.92
+    - 0.6
+    - 0.22
+    stl: cad/out/beam.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/anchor.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/riser.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/plate.stl
+  - color: &id008
+    - 0.8
+    - 0.87
+    - 0.89
+    stl: cad/out/tray.stl
+  - color: &id003
+    - 0.07
+    - 0.5
+    - 0.38
+    stl: cad/out/board.stl
+  - color: &id004
+    - 0.16
+    - 0.18
+    - 0.23
+    stl: cad/out/battery.stl
+  - color: &id005
+    - 0.02
+    - 0.08
+    - 0.1
+    stl: cad/out/screen.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/socket.stl
+  - color: &id006
+    - 1
+    - 0.53
+    - 0.12
+    stl: cad/out/keys.stl
+  size:
+  - 960
+  - 720
+  subtitle: "DEFT WORKS DESIGNS     \u2022     CONCEPT 01"
+  title: BINCOUNT   /   ASSEMBLY
+  zoom: 0.86
+- azim: 113
+  elev: 60
+  out: assets/interior.png
+  parts:
+  - color: *id001
+    stl: cad/out/shell.stl
+  - color: *id002
+    stl: cad/out/beam.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/anchor.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/riser.stl
+  - color: *id003
+    stl: cad/out/board.stl
+  - color: *id004
+    stl: cad/out/battery.stl
+  - color: *id005
+    stl: cad/out/screen.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/socket.stl
+  - color: *id006
+    stl: cad/out/keys.stl
+  size:
+  - 960
+  - 720
+  subtitle: "DEFT WORKS DESIGNS     \u2022     CONCEPT 01"
+  title: BINCOUNT   /   INTERIOR
+  zoom: 0.86
+- azim: -90
+  elev: 55
+  out: assets/front.png
+  parts:
+  - color: *id001
+    stl: cad/out/shell.stl
+  - color: *id007
+    stl: cad/out/lid.stl
+  - color: *id002
+    stl: cad/out/beam.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/anchor.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/riser.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/plate.stl
+  - color: *id008
+    stl: cad/out/tray.stl
+  - color: *id003
+    stl: cad/out/board.stl
+  - color: *id004
+    stl: cad/out/battery.stl
+  - color: *id005
+    stl: cad/out/screen.stl
+  - color:
+    - 0.65
+    - 0.7
+    - 0.76
+    stl: cad/out/socket.stl
+  - color: *id006
+    stl: cad/out/keys.stl
+  size:
+  - 960
+  - 720
+  subtitle: "DEFT WORKS DESIGNS     \u2022     CONCEPT 01"
+  title: BINCOUNT   /   FRONT
+  zoom: 0.86

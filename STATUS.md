@@ -12,3 +12,4 @@ Checks mark local deliverables. Open gates are tracked separately.
 - [x] 07 Rank release risks and first tests · `docs/06-risks-and-open-questions.md`
 - [x] 08 Simulate quantization and lot variation · `sim/results.csv,assets/demo.gif`
 - [x] 09 Implement and compile ESP32 bench firmware · `firmware/scale/src/main.cpp`
+- [x] 10 Export collision-checked solids, renders and animated media · `cad/out/bincount.step,assets/lift.gif`
