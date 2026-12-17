@@ -5,3 +5,6 @@ Run python sim/bincount_sim.py from root (optional --quick halves GIF frame rate
 ADC digital filter memory, drift, quantization of reference masses, corner loading, contact bounce, temperature, battery ripple and operator errors. Results do not establish physical accuracy.
 
 Animation starts after calibration. Each tick contributes one ADC conversion. Run python sim/media.py with ffmpeg installed to regenerate video, still and performance chart.
+
+## Reproducibility
+`sim/repro.yaml` lists the deterministic commands and the text outputs they must regenerate byte for byte (`sim/results.csv` from the seeded Monte Carlo, `cad/out/fits.json` from the CAD fit measurement). `python tools/gate_check.py --slow` and CI rerun them in a copy of the repo and diff.
