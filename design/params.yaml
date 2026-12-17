@@ -67,3 +67,9 @@ fits:
   - {name: tray seat Y, part_mm: 110, space_mm: 112, clearance_mm: 0.75}
   - {name: tray on deck X, part_mm: 160, space_mm: 190, clearance_mm: 4}
   - {name: tray on deck Y, part_mm: 120, space_mm: 130, clearance_mm: 4}
+
+# Deft Works standard v2 thresholds (added by playbook/scripts/sync_project.py)
+standard:
+  budget_max_fraction: 0.70
+  fits_min_margin_mm: 0.5
+  bom_quoted_min_fraction: 0.60
