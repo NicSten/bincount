@@ -1,0 +1,150 @@
+{
+ "fits": {
+  "PCB X": {
+   "basis": "board envelope vs lid-post bosses (X) / inner front wall and anchor (Y)",
+   "gap_hi": 3.0,
+   "gap_lo": 3.0,
+   "mode": "side",
+   "space_mm": 160.0
+  },
+  "PCB Y": {
+   "basis": "board envelope vs lid-post bosses (X) / inner front wall and anchor (Y)",
+   "gap_hi": 65.0,
+   "gap_lo": 3.0,
+   "mode": "side",
+   "space_mm": 50.0
+  },
+  "PCB Z": {
+   "basis": "board-mount boss tops to lid underside",
+   "gap_hi": 10.0,
+   "gap_lo": 0.0,
+   "mode": "stack",
+   "space_mm": 24.0
+  },
+  "USB X": {
+   "basis": "front-wall aperture cuts.socket, centred on the receptacle",
+   "gap_hi": 1.325,
+   "gap_lo": 1.325,
+   "mode": "side",
+   "space_mm": 15.0
+  },
+  "USB Z": {
+   "basis": "front-wall aperture cuts.socket, centred on the receptacle",
+   "gap_hi": 1.25,
+   "gap_lo": 1.25,
+   "mode": "side",
+   "space_mm": 9.0
+  },
+  "battery X": {
+   "basis": "pack envelope vs lid-post bosses (X) / beam and rear wall (Y)",
+   "gap_hi": 47.5,
+   "gap_lo": 47.5,
+   "mode": "side",
+   "space_mm": 160.0
+  },
+  "battery Y": {
+   "basis": "pack envelope vs lid-post bosses (X) / beam and rear wall (Y)",
+   "gap_hi": 7.0,
+   "gap_lo": 17.0,
+   "mode": "side",
+   "space_mm": 54.0
+  },
+  "battery Z": {
+   "basis": "shell floor to lid underside",
+   "gap_hi": 15.0,
+   "gap_lo": 3.0,
+   "mode": "stack",
+   "space_mm": 29.0
+  },
+  "beam X": {
+   "basis": "beam envelope vs side walls (X), pack (Y), floor and lid underside (Z); anchor and riser bolted to it excluded",
+   "gap_hi": 42.0,
+   "gap_lo": 12.0,
+   "mode": "side",
+   "space_mm": 154.0
+  },
+  "beam Y": {
+   "basis": "beam envelope vs side walls (X), pack (Y), floor and lid underside (Z); anchor and riser bolted to it excluded",
+   "gap_hi": 17.0,
+   "gap_lo": 67.0,
+   "mode": "side",
+   "space_mm": 50.0
+  },
+  "beam Z": {
+   "basis": "beam envelope vs side walls (X), pack (Y), floor and lid underside (Z); anchor and riser bolted to it excluded",
+   "gap_hi": 3.0,
+   "gap_lo": 6.0,
+   "mode": "side",
+   "space_mm": 26.0
+  },
+  "display active X": {
+   "basis": "lid window cuts.screen, centred on the screen module",
+   "gap_hi": 2.0,
+   "gap_lo": 2.0,
+   "mode": "side",
+   "space_mm": 26.0
+  },
+  "display active Y": {
+   "basis": "lid window cuts.screen, centred on the screen module",
+   "gap_hi": 2.0,
+   "gap_lo": 2.0,
+   "mode": "side",
+   "space_mm": 16.0
+  },
+  "key X": {
+   "basis": "lid key hole (key_r + 1 mm) around the key cap",
+   "gap_hi": 1.0,
+   "gap_lo": 1.0,
+   "mode": "side",
+   "space_mm": 18.0
+  },
+  "riser X": {
+   "basis": "lid clearance hole cuts.riser around the riser",
+   "gap_hi": 3.0,
+   "gap_lo": 3.0,
+   "mode": "side",
+   "space_mm": 34.0
+  },
+  "riser Y": {
+   "basis": "lid clearance hole cuts.riser around the riser",
+   "gap_hi": 3.0,
+   "gap_lo": 3.0,
+   "mode": "side",
+   "space_mm": 26.0
+  },
+  "tray on deck X": {
+   "basis": "lid deck edges and the key/screen openings the tray must not cover",
+   "gap_hi": 15.0,
+   "gap_lo": 15.0,
+   "mode": "side",
+   "space_mm": 190.0
+  },
+  "tray on deck Y": {
+   "basis": "lid deck edges and the key/screen openings the tray must not cover",
+   "gap_hi": 15.0,
+   "gap_lo": 28.0,
+   "mode": "side",
+   "space_mm": 150.0
+  },
+  "tray seat X": {
+   "basis": "tray skirt inner edge (lip) around the carrier plate",
+   "gap_hi": 1.0,
+   "gap_lo": 1.0,
+   "mode": "side",
+   "space_mm": 152.0
+  },
+  "tray seat Y": {
+   "basis": "tray skirt inner edge (lip) around the carrier plate",
+   "gap_hi": 1.0,
+   "gap_lo": 1.0,
+   "mode": "side",
+   "space_mm": 112.0
+  }
+ },
+ "usb_receptacle": {
+  "board_to_inner_wall_mm": 3.0,
+  "front_to_inner_wall_mm": 0.0,
+  "on_pcb_mm": 7.0,
+  "receptacle_len_mm": 10.0
+ }
+}

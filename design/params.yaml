@@ -34,39 +34,41 @@ mechanical:
     riser: [28,20,12,35,25,29]
     plate: [150,110,4,0,25,41]
     tray: [160,120,22,0,25,45]
-    board: [154,44,14,0,-68,8]
+    board: [154,44,14,0,-72,8]   # front edge y -94: 3 mm from the inner wall so the USB-C receptacle lands on the PCB (audit 2 2026-12-17)
     battery: [65,40,11,0,70,6]
-    screen: [28,28,9,-40,-68,22]
-    socket: [10,10,4,40,-95,10]
+    screen: [28,28,9,-40,-72,22]
+    socket: [10,10,4,40,-92,10]   # receptacle envelope; front face on the inner wall face (y -97), 7 of 10 mm on the PCB
   cuts:
     riser: [34,26,8,35,25,30]
-    screen: [26,16,8,-40,-68,30]
-    socket: [14,14,8,40,-97,8]
+    screen: [26,16,8,-40,-72,30]
+    socket: [15,6,9,40,-99,7.5]   # plug overmold aperture through the 3 mm front wall
   posts: [[-85,-82],[85,-82],[-85,82],[85,82]]
-  mounts: [[-71,-84],[71,-84],[-71,-52],[71,-52]]
+  mounts: [[-71,-88],[71,-88],[-71,-56],[71,-56]]
   bosses: [5,2.1,1.7]
   lip: [152,112,3,0,25,42]
 fits:
-  - {name: PCB X, part_mm: 154, space_mm: 160, clearance_mm: 2}  # between lid-post bosses at x=+-85 r5 (inner faces +-80), not the 184 mm shell interior (audit 2026-12-17)
-  - {name: PCB Y, part_mm: 44, space_mm: 54, clearance_mm: 2}
-  - {name: PCB Z, part_mm: 14, space_mm: 24, clearance_mm: 2}
-  - {name: battery X, part_mm: 65, space_mm: 90, clearance_mm: 3}
-  - {name: battery Y, part_mm: 40, space_mm: 48, clearance_mm: 3}
-  - {name: battery Z, part_mm: 11, space_mm: 26, clearance_mm: 3}
-  - {name: beam X, part_mm: 130, space_mm: 150, clearance_mm: 2}
-  - {name: beam Y, part_mm: 16, space_mm: 28, clearance_mm: 2}
-  - {name: beam Z, part_mm: 20, space_mm: 26, clearance_mm: 2}
-  - {name: USB X, part_mm: 10, space_mm: 14, clearance_mm: 1}
-  - {name: USB Y, part_mm: 4, space_mm: 8, clearance_mm: 1}
-  - {name: display active X, part_mm: 22, space_mm: 26, clearance_mm: 1}
-  - {name: display active Y, part_mm: 12, space_mm: 16, clearance_mm: 1}
-  - {name: riser X, part_mm: 28, space_mm: 34, clearance_mm: 2}
-  - {name: riser Y, part_mm: 20, space_mm: 26, clearance_mm: 2}
-  - {name: key X, part_mm: 16, space_mm: 18, clearance_mm: 0.5}
-  - {name: tray seat X, part_mm: 150, space_mm: 152, clearance_mm: 0.75}
-  - {name: tray seat Y, part_mm: 110, space_mm: 112, clearance_mm: 0.75}
-  - {name: tray on deck X, part_mm: 160, space_mm: 190, clearance_mm: 4}
-  - {name: tray on deck Y, part_mm: 120, space_mm: 130, clearance_mm: 4}
+  # space_mm is measured from the CadQuery model by cad/measure_fits.py (writes cad/out/fits.json and
+  # fails if a value here disagrees). side fits: part + 2 x the tighter side gap; stack fits: seat to cover.
+  - {name: PCB X, part_mm: 154, space_mm: 160, clearance_mm: 2, space_basis: "CAD measure_fits.py: mechanical.parts.board vs posts bosses (x +-80 inner faces), 3 mm each side", part_basis: "pcb envelope"}
+  - {name: PCB Y, part_mm: 44, space_mm: 50, clearance_mm: 2, space_basis: "CAD measure_fits.py: board front edge to shell cavity front wall (3 mm, tight side); 65 mm to the anchor behind", part_basis: "pcb envelope"}
+  - {name: PCB Z, part_mm: 14, space_mm: 24, clearance_mm: 2, space_basis: "CAD measure_fits.py stack: mounts boss tops (z 8) to lid underside (z 32)", part_basis: "pcb envelope incl. components"}
+  - {name: battery X, part_mm: 65, space_mm: 160, clearance_mm: 3, space_basis: "CAD measure_fits.py: pack envelope vs posts bosses, 47.5 mm each side (pack needs a restraint, docs/09)", part_basis: "pack envelope"}
+  - {name: battery Y, part_mm: 40, space_mm: 54, clearance_mm: 3, space_basis: "CAD measure_fits.py: pack to shell rear wall (7 mm, tight side); 17 mm to the beam in front", part_basis: "pack envelope"}
+  - {name: battery Z, part_mm: 11, space_mm: 29, clearance_mm: 3, space_basis: "CAD measure_fits.py stack: shell floor (z 3) to lid underside (z 32)", part_basis: "pack envelope; 3 mm clearance for swelling"}
+  - {name: beam X, part_mm: 130, space_mm: 154, clearance_mm: 2, space_basis: "CAD measure_fits.py: beam envelope to shell cavity left wall (12 mm, tight side); 42 mm right", part_basis: "beam envelope"}
+  - {name: beam Y, part_mm: 16, space_mm: 50, clearance_mm: 2, space_basis: "CAD measure_fits.py: beam to battery envelope (17 mm, tight side); 67 mm to the board", part_basis: "beam envelope"}
+  - {name: beam Z, part_mm: 20, space_mm: 26, clearance_mm: 2, space_basis: "CAD measure_fits.py: beam to lid underside (3 mm, tight side); 6 mm to the floor below the flexure", part_basis: "beam envelope"}
+  - {name: USB X, part_mm: 12.35, space_mm: 15, clearance_mm: 0.5, space_basis: "CAD measure_fits.py: mechanical.cuts.socket aperture width, centred on the receptacle", part_basis: "USB-C plug overmold width, assumed 12.35 mm max (USB Type-C R2.0 Fig 3-80 not re-read; confirm with the chosen cable)"}
+  - {name: USB Z, part_mm: 6.5, space_mm: 9, clearance_mm: 0.5, space_basis: "CAD measure_fits.py: mechanical.cuts.socket aperture height, centred on the receptacle", part_basis: "USB-C plug overmold thickness, assumed 6.5 mm max (same caveat)"}
+  - {name: display active X, part_mm: 22, space_mm: 26, clearance_mm: 1, space_basis: "CAD measure_fits.py: mechanical.cuts.screen lid window, centred on the screen module", part_basis: "SSD1306 0.96 in active area 21.74 mm, rounded up"}
+  - {name: display active Y, part_mm: 12, space_mm: 16, clearance_mm: 1, space_basis: "CAD measure_fits.py: mechanical.cuts.screen lid window, centred on the screen module", part_basis: "SSD1306 0.96 in active area 10.86 mm, rounded up; real panels offset the area, check module drawing"}
+  - {name: riser X, part_mm: 28, space_mm: 34, clearance_mm: 2, space_basis: "CAD measure_fits.py: mechanical.cuts.riser lid hole around the riser", part_basis: "riser envelope"}
+  - {name: riser Y, part_mm: 20, space_mm: 26, clearance_mm: 2, space_basis: "CAD measure_fits.py: mechanical.cuts.riser lid hole around the riser", part_basis: "riser envelope"}
+  - {name: key X, part_mm: 16, space_mm: 18, clearance_mm: 0.5, space_basis: "CAD measure_fits.py: lid key hole radius key_r + 1 around the key cap (key_r 8)", part_basis: "key cap diameter 2 x key_r"}
+  - {name: tray seat X, part_mm: 150, space_mm: 152, clearance_mm: 0.75, space_basis: "CAD measure_fits.py: mechanical.lip inner edge around the plate", part_basis: "carrier plate"}
+  - {name: tray seat Y, part_mm: 110, space_mm: 112, clearance_mm: 0.75, space_basis: "CAD measure_fits.py: mechanical.lip inner edge around the plate", part_basis: "carrier plate"}
+  - {name: tray on deck X, part_mm: 160, space_mm: 190, clearance_mm: 4, space_basis: "CAD measure_fits.py: tray footprint to lid deck edges, 15 mm each side", part_basis: "tray footprint"}
+  - {name: tray on deck Y, part_mm: 120, space_mm: 150, clearance_mm: 4, space_basis: "CAD measure_fits.py: tray to lid deck rear edge (15 mm, tight side); 28 mm to the key holes in front", part_basis: "tray footprint"}
 
 # Deft Works standard v2 thresholds (added by playbook/scripts/sync_project.py)
 standard:

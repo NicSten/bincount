@@ -18,5 +18,5 @@ Severity and likelihood each run 1–5. Rank by product and resolve safety befor
 
 ## Added by the design audit (2026-12-17)
 - 5×4. Bridge repeatability, creep and hysteresis are not in the count sim. 4 g counts need ≤0.18 g RMS reading-to-reading on a 10 kg cell; a named commercial single-point cell (Rice Lake RL1010) lists 0.02% FS combined error, 2 g at 10 kg, and 2.0 mV/V output. Measure 20 place-remove cycles at 100 g and 400 g before choosing the cell; consider a lower-capacity cell or a larger sample if it fails.
-- 4×3. USB-C receptacle (10 mm long) sits entirely between the 7 mm board-to-wall gap and the 3 mm wall, so it has no PCB overlap to solder to. Move the board edge to about 3 mm from the wall or use a mid-mount part, then rerun CAD interference.
+- 2×2 (was 4×3, CAD fixed 2026-12-17). USB-C receptacle had no PCB under it. Board front edge now 3 mm from the inner wall with the receptacle face on the wall face, 7 of its 10 mm envelope on the PCB (`cad/measure_fits.py` checks this). Remaining: the plug overmold must pass the 15 × 9 mm wall aperture (assumed 12.35 × 6.5 mm overmold); try the shortest-neck cables users own before tooling.
 - 3×3. Calibration is RAM-only and any single bad ADC frame resets it. Store slope in NVS and require several consecutive faults before reset (E-6).
