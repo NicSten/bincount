@@ -76,3 +76,21 @@ Rebuilt ESP32 firmware, reran C++ tests with undefined behavior sanitizer and re
 - Not run: `pio run` (PlatformIO not available) and the CAD, render and media scripts (need cadquery, trimesh, numba, matplotlib, ffmpeg). A by-eye check of main.cpp found no Arduino-ESP32 API errors; GPIO 21/22/25/26/27/32/33 avoid straps, flash and input-only pins, no ADC2 analog reads, no radio.
 
 **Sources (second audit)** — [TPS63070 product page](https://www.ti.com/product/TPS63070), [BQ24074 product page](https://www.ti.com/product/BQ24074), [TPS63070RNMR DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/TPS63070RNMR/6175216), [HX711 LCSC C43656](https://www.lcsc.com/product-image/C43656.html), [ESP32-WROOM-32E-N4 LCSC](https://lcsc.com/product-detail/WiFi-Modules_Espressif-Systems-ESP32-WROOM-32E-N4_C701341.html), [Rice Lake RL1010 single-point cell](https://www.ricelake.com/products/rice-lake-rl1010-aluminum-single-point-load-cell/).
+
+## Standard v2 pass (Dec 17, 2026)
+
+`python3 tools/gate_check.py --slow` went from 1 fail, 28 warn to 0 fail, 1 warn.
+
+**Changed**
+- Second-audit finding 2 (USB-C) fixed: board front edge 3 mm from the inner wall (was 7 mm); board, mounts, screen and keys move 4 mm forward; receptacle face on the inner wall face with 7 of 10 mm on the PCB; front-wall aperture 15 × 9 mm for an assumed 12.35 × 6.5 mm plug overmold. STEP/STL, renders and lift.gif regenerated. Default picked; see STATUS.md.
+- Finding 9 fixed: every fit space is measured from the CadQuery model by `cad/measure_fits.py` (bounding boxes; side fits use part + 2 × the tighter side gap, stacked fits seat-to-cover) into `cad/out/fits.json`, which fails if params.yaml disagrees. New values: PCB Y 50 (was 54), battery X 160 (90), Y 54 (48), Z 29 (26), beam X 154 (150), Y 50 (28), USB X/Z now overmold vs 15/9 mm aperture (receptacle 10/4 vs 14/8). All pass with ≥ 0.5 mm margin; tray seat X/Y sit exactly at 0.5 mm.
+- Finding 10 addressed: the supply-peak budget mixed a 3.3 V-side need (0.55 A) with a self-set 1 A limit. It is now the cell-side peak, 550 mA × 3.3 V / (3.0 V × 0.85) = 0.712 A, against the TPS63070's 3050 mA minimum input current limit (23%). Still open: the pack's own discharge limit (no pack chosen).
+- `power.rails` added: TPS63070 23% of its input limit (its 2 A output rating doesn't cover 3.0 → 3.3 V); bench DevKitC V4 AMS1117-3.3 182 mA, 0.35 W, Tj ≈ 72 °C; BQ24074 ≤ 1.13 W, Tj ≈ 90 °C. All under 70% and 105 °C.
+- Every budget has a `need_basis`; all four recompute to their stated need.
+- Host test no longer relies on assert: CHECK macro, failure count, non-zero exit; passes with `-Wall -Wextra -Werror -UNDEBUG` and with `-DNDEBUG`.
+- `sim/repro.yaml` regenerates `sim/results.csv` and `cad/out/fits.json` byte for byte. Headline BOM, landed, quoted share, retail and four params numbers are marked for `tools/sync_numbers.py`.
+
+**Still open**
+- BOM 0% distributor-quoted (the one remaining gate warning); the second audit's LCSC/DigiKey spot prices aren't converted yet.
+- Pack discharge/protection rating; TPS63070 start-up from a 3.0 V cell (scope it); plug overmold size of real cables.
+- Second-audit findings 1, 3, 4 and 11 unchanged. `pio run` not run here (registry blocked); CI compiles.
