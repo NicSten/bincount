@@ -5,9 +5,9 @@
 |Decision point|Evidence|
 |---|---|
 |Capacity|5 kg payload plus 0.7 kg hardware allowance on a 10 kg bridge leaves 4.3 kg static headroom. Corner loading still needs approval.|
-|Count quality|At 100 nominal 4 g pieces and 0.5% mass variation, 10,000 of 10,000 simulated batches were exact. At 2% variation, 8,395 were exact. Assumes an ideal bridge: repeatability worse than 0.18 g RMS misses 95%.|
+|Count quality|At 100 nominal 4 g pieces and 0.5% mass variation, <!-- dw:p:scale.trials -->10,000<!-- /dw --> of 10,000 simulated batches were exact. At 2% variation, 8,395 were exact. Assumes an ideal bridge: repeatability worse than 0.18 g RMS misses 95%.|
 |Power|Estimated 9.41 hours versus an eight-hour goal. A 20% load increase loses that margin.|
-|Economics|At 1,000 units, $38.50 BOM, $43.12 landed, 0% quoted. $98 direct fits the model. Retail distribution misses its cost ceiling by $10.78.|
+|Economics|At 1,000 units, <!-- dw:bom_total -->$38.50<!-- /dw --> BOM, <!-- dw:landed -->$43.12<!-- /dw --> landed, <!-- dw:quoted_pct -->0%<!-- /dw --> quoted. <!-- dw:retail -->$98<!-- /dw --> direct fits the model. Retail distribution misses its cost ceiling by $10.78.|
 
 A fresh reviewer found six issues. The revised firmware guards against loaded re-tare and stuck ADC lines. It also requires a second check mass. The animation now samples at the correct rate. Bench proof is pending.
 

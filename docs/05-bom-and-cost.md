@@ -1,7 +1,7 @@
 # Commercial decision
 [Rollup](../bom/summary.md) • [Line items](../bom/bom.csv)
 
-At 1,000 units, $38.50 estimated BOM (0% quoted) × 1.12 for freight, duty, yield and final QA gives $43.12 landed. At $98 direct the $49 ceiling leaves $5.88. A 15% BOM increase erases that cushion. The $32.34 retail-channel ceiling misses by $10.78. The generated margin column is relative to sticker price, before reseller discounts. Require $28.875 raw cost for that channel.
+At 1,000 units, <!-- dw:bom_total -->$38.50<!-- /dw --> estimated BOM (<!-- dw:quoted_pct -->0%<!-- /dw --> quoted, <!-- dw:estimated_pct -->100%<!-- /dw --> estimated) × <!-- dw:p:pricing.landed_factor -->1.12<!-- /dw --> for freight, duty, yield and final QA gives <!-- dw:landed -->$43.12<!-- /dw --> landed. At <!-- dw:retail -->$98<!-- /dw --> direct the $49 ceiling leaves $5.88. A 15% BOM increase erases that cushion. The $32.34 retail-channel ceiling misses by $10.78. The generated margin column is relative to sticker price, before reseller discounts. Require $28.875 raw cost for that channel.
 
 |Candidate change|Estimated saving|Trade-off|
 |---|---:|---|

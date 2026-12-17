@@ -8,7 +8,7 @@
 
 ## Count a bin in one pour
 
-After calibration, tare the empty tray, place 25 matching pieces on it and press **Sample**. Leave those pieces in place and add the rest. The ESP32 displays the estimated count alongside net grams. An oversized bridge leaves room for the tray and support plate at the full 5 kg payload.
+After calibration, tare the empty tray, place <!-- dw:p:scale.sample -->25<!-- /dw --> matching pieces on it and press **Sample**. Leave those pieces in place and add the rest. The ESP32 displays the estimated count alongside net grams. An oversized bridge leaves room for the tray and support plate at the full 5 kg payload.
 
 | | BinCount target | Basic weight-only workflow |
 |---|---|---|
@@ -17,11 +17,11 @@ After calibration, tare the empty tray, place 25 matching pieces on it and press
 |Unstable load|Hide count while settling|Operator judges readiness|
 |Transfer|Lift off the tray|Tare a separate container|
 
-**The lot matters.** For batches of 100 pieces averaging 4 g, the simulation returned exact counts in all 10,000 trials at 0.5% mass variation. At 2% variation that fell to 83.95%. These runs assume an ideal bridge; load-cell repeatability above about 0.18 g RMS breaks the 95% target (see [second audit](docs/10-design-audit.md)). Separate mixed lots and verify against hand counts.
+**The lot matters.** For batches of 100 pieces averaging <!-- dw:p:scale.nominal_g -->4 g<!-- /dw -->, the simulation returned exact counts in all <!-- dw:p:scale.trials -->10,000<!-- /dw --> trials at 0.5% mass variation. At 2% variation that fell to 83.95%. These runs assume an ideal bridge; load-cell repeatability above about 0.18 g RMS breaks the 95% target (see [second audit](docs/10-design-audit.md)). Separate mixed lots and verify against hand counts.
 
 ![Predicted exact counts by part variation](assets/accuracy.png)
 
-**$98 direct target** at 1,000 units. Estimated BOM $38.50, landed $43.12, 0% supplier quoted. Conventional retail distribution needs another $10.78 reduction in landed cost. [Cost breakdown](bom/summary.md)
+**<!-- dw:retail -->$98<!-- /dw --> direct target** at 1,000 units. Estimated BOM <!-- dw:bom_total -->$38.50<!-- /dw -->, landed <!-- dw:landed -->$43.12<!-- /dw -->, <!-- dw:quoted_pct -->0%<!-- /dw --> supplier quoted. Conventional retail distribution needs another $10.78 reduction in landed cost. [Cost breakdown](bom/summary.md)
 
 ## Hardware
 
@@ -58,6 +58,7 @@ python sim/bincount_sim.py
 python sim/error.py
 python sim/media.py
 python cad/bincount_housing.py
+python cad/measure_fits.py
 python tools/render_stl.py
 python cad/lift.py
 python tools/wiring.py
