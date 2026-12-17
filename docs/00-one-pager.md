@@ -5,7 +5,7 @@
 |Decision point|Evidence|
 |---|---|
 |Capacity|5 kg payload plus 0.7 kg hardware allowance on a 10 kg bridge leaves 4.3 kg static headroom. Corner loading still needs approval.|
-|Count quality|At 100 nominal 4 g pieces and 0.5% mass variation, 10,000 of 10,000 simulated batches were exact. At 2% variation, 8,395 were exact.|
+|Count quality|At 100 nominal 4 g pieces and 0.5% mass variation, 10,000 of 10,000 simulated batches were exact. At 2% variation, 8,395 were exact. Assumes an ideal bridge: repeatability worse than 0.18 g RMS misses 95%.|
 |Power|Estimated 9.41 hours versus an eight-hour goal. A 20% load increase loses that margin.|
 |Economics|At 1,000 units, $38.50 BOM, $43.12 landed, 0% quoted. $98 direct fits the model. Retail distribution misses its cost ceiling by $10.78.|
 

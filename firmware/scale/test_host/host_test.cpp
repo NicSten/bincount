@@ -1,3 +1,4 @@
+#undef NDEBUG  // tests are asserts with side effects; never compile them out
 #include "../src/scale.h"
 #include <cassert>
 #include "../src/adc.h"
@@ -33,4 +34,9 @@ int main(){
   fill(10);s.add(10000);assert(s.count()==-1);
   assert(!s.add(8388607) && s.count()==-1);
   fill(0);assert(s.tare() && s.count()==-1);
+  // slope window follows params.yaml: nominal 214.75 codes/g, accept 0.7-1.3x
+  static_assert(BC_CODES_PER_G>214 && BC_CODES_PER_G<215.5,"nominal slope");
+  s=Scale();fill(0);assert(s.tare());
+  fill(1310);assert(!s.calibrate()); // 281.7 codes/g = 1.31x nominal
+  fill(1295);assert(s.calibrate());  // 278.4 codes/g = 1.296x nominal
 }

@@ -16,4 +16,8 @@
 |E-4|Reference integrity|No re-tare beyond ±2 g from original empty baseline|Loaded zero masks overload|Host 4 kg re-tare then 6 kg|
 |E-5|ADC framing|DOUT high after 25 clocks, fault after 600 ms without ready|Detect stuck data lines|Fake GPIO and bench disconnect|
 
-S-4, E-4 and E-5 added by design audit 2026-12-15.
+|S-5|Bridge repeatability|≤0.18 g RMS reading-to-reading at teach and final loads (≤0.0018% of 10 kg FS)|Monte Carlo: the teach reading error is multiplied by count/sample = 4, so 0.18 g RMS drops 4 g counts to 95% exact and 0.5 g to 56%|20 place-remove cycles of 100 g and 400 g on the chosen cell, then rerun sim with the measured σ|
+|E-6|Calibration persistence|Slope and span check survive power cycle and ADC fault; factory-calibrated units need no masses at the bench|BOM carries 9 min calibration labor, but firmware keeps calibration in RAM only|Power-cycle 20 times and compare 2 kg reading within ±2 g|
+|E-7|Low battery|Warn before the pack protection cuts off; suppress counts below the warning|Buck-boost holds 3.3 V until the pack trips, so the display dies mid-count without warning|Discharge on emulator, check warning ≥10 min before cutoff|
+
+S-4, E-4 and E-5 added by design audit 2026-12-15. S-5, E-6 and E-7 added by the design audit (2026-12-17).

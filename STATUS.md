@@ -19,3 +19,4 @@ Open gates • Supplier pages blocked. Market comparisons need live prices and t
 
 - [x] 12 Audit six findings and correct overload, ADC framing and demo sampling · `docs/10-design-audit.md`
 - [x] 13 Publish prototype decision and reproducibility guide · `README.md,docs/00-one-pager.md`
+- [x] 14 Second design audit: 11 findings, 4 fixed · `docs/10-design-audit.md`

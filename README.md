@@ -17,7 +17,7 @@ After calibration, tare the empty tray, place 25 matching pieces on it and press
 |Unstable load|Hide count while settling|Operator judges readiness|
 |Transfer|Lift off the tray|Tare a separate container|
 
-**The lot matters.** For batches of 100 pieces averaging 4 g, the simulation returned exact counts in all 10,000 trials at 0.5% mass variation. At 2% variation that fell to 83.95%. Separate mixed lots and verify against hand counts.
+**The lot matters.** For batches of 100 pieces averaging 4 g, the simulation returned exact counts in all 10,000 trials at 0.5% mass variation. At 2% variation that fell to 83.95%. These runs assume an ideal bridge; load-cell repeatability above about 0.18 g RMS breaks the 95% target (see [second audit](docs/10-design-audit.md)). Separate mixed lots and verify against hand counts.
 
 ![Predicted exact counts by part variation](assets/accuracy.png)
 

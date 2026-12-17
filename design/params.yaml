@@ -5,7 +5,7 @@ battery: {mah: 2000, usable: 0.8, charge_ma: 400, hours: 8}
 ui: {oled: [128,64], buttons: 3, address: 60, i2c_hz: 400000}
 budgets:
   - {name: OLED bits/s, need: 108000, limit: 400000, source: SSD1306 rev 1.1 table 13-6 2.5 us cycle}
-  - {name: HX711 clocks/s, need: 250, limit: 10000, source: HX711 Fig 2 T3 max 50 us with equal low interval}
+  - {name: HX711 PD_SCK high us, need: 2, limit: 50, source: HX711 datasheet T3 PD_SCK high max 50 us (power-down above 60 us); need = 1 us delayMicroseconds plus 1 us GPIO-call allowance with interrupts masked. Replaces an inverted clocks/s budget (audit 2026-12-17)}
   - {name: ADC differential mV, need: 1.881, limit: 12.89, source: HX711 full scale 0.5 AVDD/gain}
   - {name: supply peak A, need: 0.55, limit: 1, source: converter procurement minimum pending bench}
 power:
@@ -47,7 +47,7 @@ mechanical:
   bosses: [5,2.1,1.7]
   lip: [152,112,3,0,25,42]
 fits:
-  - {name: PCB X, part_mm: 154, space_mm: 184, clearance_mm: 2}
+  - {name: PCB X, part_mm: 154, space_mm: 160, clearance_mm: 2}  # between lid-post bosses at x=+-85 r5 (inner faces +-80), not the 184 mm shell interior (audit 2026-12-17)
   - {name: PCB Y, part_mm: 44, space_mm: 54, clearance_mm: 2}
   - {name: PCB Z, part_mm: 14, space_mm: 24, clearance_mm: 2}
   - {name: battery X, part_mm: 65, space_mm: 90, clearance_mm: 3}

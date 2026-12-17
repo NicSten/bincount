@@ -2,6 +2,10 @@
 #include "settings.h"
 #include <cmath>
 #include <algorithm>
+// Nominal slope from design/params.yaml (bridge excitation = HX711 AVDD, so excitation cancels).
+// Calibration accepts 0.7-1.3x nominal; change mv_v/cell_g in params.yaml, not literals here.
+constexpr double BC_CODES_PER_G = double(1L<<BC_BITS)*BC_GAIN*BC_MV_V/1000.0/BC_CELL_G;
+constexpr double BC_SLOPE_MIN = 0.7*BC_CODES_PER_G, BC_SLOPE_MAX = 1.3*BC_CODES_PER_G;
 struct Scale {
   double codes[BC_WINDOW]={}, zero=0, slope=0, piece=0, mean=0;
   bool tared=false, verified=false;
@@ -28,7 +32,7 @@ struct Scale {
     for(double c:codes) sum+=c;
     mean=sum/BC_WINDOW;
     auto mm=std::minmax_element(codes,codes+BC_WINDOW);
-    return *mm.second-*mm.first <= BC_SPAN_G*(slope?slope:215);
+    return *mm.second-*mm.first <= BC_SPAN_G*(slope?slope:BC_CODES_PER_G);
   }
   double grams() const{return slope?(mean-zero)/slope:0;}
   bool tare(){
@@ -41,7 +45,7 @@ struct Scale {
   bool calibrate(){
     if(!stable() || !tared || slope) return false;
     double gain=(mean-zero)/BC_CAL_G;
-    if(gain<150 || gain>280) return false;
+    if(gain<BC_SLOPE_MIN || gain>BC_SLOPE_MAX) return false;
     slope=gain; piece=0; return true;
   }
   bool teach(){

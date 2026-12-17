@@ -1,5 +1,5 @@
 subsystem,item,part,qty,qty_basis,unit_usd,price_basis,source,inventory_id,note
-Sense,Bridge,10kg single point,1,one platform,7.50,estimate OEM allowance,,cell-10kg,confirm corner load
+Sense,Bridge,10kg single point,1,one platform,7.50,estimate OEM allowance,,cell-10kg,confirm corner load; specify 1.0 mV/V (firmware accepts 0.7-1.3)
 Sense,ADC,HX711,1,one bridge,0.85,estimate IC allowance,,hx711-33,bench breakout only
 Logic,Controller,ESP32-WROOM-32E,1,one system,3.60,estimate module allowance,,esp32-devkitc-v4,bench equivalent
 UI,OLED,SSD1306 128x64,1,one panel,3.20,estimate module allowance,,oled-12864,I2C

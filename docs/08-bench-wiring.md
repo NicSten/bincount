@@ -15,7 +15,7 @@
 |21/22|SDA/SCL|OLED at 0x3C|Default I²C pair|
 |25/26/27|Tare/sample/cal|Separate momentary contacts to ground|Internal pull-ups, digital only|
 
-[DevKitC reference](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/hw-reference/esp32/get-started-devkitc.html). Avoid straps 0/2/5/12/15, flash 6–11, PSRAM options 16/17, serial 1/3 and input-only 34–39. No ADC2 reads or radio. Pull DATA up externally with 10 kΩ to detect a missing converter. Use one effective 2.2 kΩ pair to 3.3 V on I²C. At 100 pF expect ~186 ns rise. See docs/03 for 27% display and 250 clocks/s ADC demand. Verify SCK high 0.2–50 µs with scope.
+[DevKitC reference](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/hw-reference/esp32/get-started-devkitc.html). Avoid straps 0/2/5/12/15, flash 6–11, PSRAM options 16/17, serial 1/3 and input-only 34–39. No ADC2 reads or radio. Pull DATA up externally with 10 kΩ to detect a missing converter. Use one effective 2.2 kΩ pair to 3.3 V on I²C. At 100 pF expect ~186 ns rise. See docs/03 for 27% display use and the HX711 per-pulse budget (about 2 µs high of 50 µs; 250 pulses/s average). Verify SCK high 0.2–50 µs with scope.
 
 1. Disconnect battery and USB. Check shorts, polarity and module jumpers. Tie all grounds together. Power off between changes. Flash via board USB alone with external 3V3 disconnected. Look for SELF PASS at 115200.
 2. Disconnect USB. Test regulator separately at 3.3 V, then feed DevKit 3V3 with 0.6 A limit. Verify no reset and no heating. Use receive-only 3.3 V UART adapter with common ground for logs.
