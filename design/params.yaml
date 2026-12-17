@@ -4,19 +4,51 @@ scale: {capacity_g: 5000, dead_max_g: 700, cell_g: 10000, mv_v: 1, excitation: 3
 battery: {mah: 2000, usable: 0.8, charge_ma: 400, hours: 8}
 ui: {oled: [128,64], buttons: 3, address: 60, i2c_hz: 400000}
 budgets:
-  - {name: OLED bits/s, need: 108000, limit: 400000, source: SSD1306 rev 1.1 table 13-6 2.5 us cycle}
-  - {name: HX711 PD_SCK high us, need: 2, limit: 50, source: HX711 datasheet T3 PD_SCK high max 50 us (power-down above 60 us); need = 1 us delayMicroseconds plus 1 us GPIO-call allowance with interrupts masked. Replaces an inverted clocks/s budget (audit 2026-12-17)}
-  - {name: ADC differential mV, need: 1.881, limit: 12.89, source: HX711 full scale 0.5 AVDD/gain}
-  - {name: supply peak A, need: 0.55, limit: 1, source: converter procurement minimum pending bench}
+  - {name: OLED bits/s, need: 108000, limit: 400000, source: "SSD1306 rev 1.1 table 13-6 2.5 us I2C clock cycle (400 kHz); Adafruit_SSD1306 sets 400 kHz during display()", need_basis: "1200 B per full redraw (1024 B frame + about 35 x 2 B chunk address/control + 8 B page/column commands, rounded up) x 9 clocks per byte incl. ACK x 10 Hz redraw (show() runs once per HX711 conversion, scale.hz) = 108,000 bit/s"}
+  - {name: HX711 PD_SCK high us, need: 2, limit: 50, source: "HX711 datasheet T3 PD_SCK high max 50 us (power-down above 60 us)", need_basis: "Bus::clock(true) = digitalWrite + delayMicroseconds(1) + digitalRead of DOUT before clock(false): 1 us delay + about 1 us allowance for the GPIO calls, interrupts masked by portENTER_CRITICAL (main.cpp). Replaces an inverted clocks/s budget (audit 2026-12-17)"}
+  - {name: ADC differential mV, need: 1.881, limit: 12.89, source: "HX711 datasheet: full-scale differential input = +-0.5 AVDD / gain = 0.5 x 3.3 V / 128", need_basis: "(scale.capacity_g 5000 + scale.dead_max_g 700) / scale.cell_g 10000 x scale.mv_v 1 mV/V x scale.excitation 3.3 V = 1.881 mV"}
+  - {name: cell-side peak A, need: 0.712, limit: 3.05, source: "TPS63070 datasheet SLVSC58B sec 7.5: average input current limit IIN,max min 3050 mA (stated at VIN 5 V, VOUT 6.5 V). Pack discharge limit still unknown (no pack chosen; Adafruit 2011 page lists only ~0.5 A standard discharge, no maximum): see docs/04", need_basis: "power.start_peak_ma 550 mA 3.3 V start-transient allowance x 3.3 V / (power.cell_min_v 3.0 V x power.converter_efficiency 0.85) = 0.712 A. Was 0.55 A (3.3 V side) against a self-set 1 A, mixing sides (audit 2026-12-17 finding 10)"}
 power:
   supply_v: 3.7
   budget_w: 0.74
   converter_efficiency: 0.85
+  start_peak_ma: 550     # 3.3 V-side start-up transient allowance (docs/04), pending scope
+  cell_min_v: 3.0        # pack protection cutoff region, worst case for current draw
+  usb_max_v: 5.25        # USB 2.0 VBUS maximum, worst case for linear dissipation
   loads:
     - {name: ESP32, w: 0.33, basis: 100 mA continuous allowance radio disabled}
     - {name: OLED, w: 0.132, basis: 40 mA all pixels allowance}
     - {name: ADC and bridge, w: 0.0396, basis: 12 mA including minimum 350 ohm bridge}
     - {name: overhead, w: 0.033, basis: 10 mA pullups leakage and controls}
+  rails:
+    - name: product 3V3 TPS63070 buck-boost (cell side)
+      kind: switching
+      i_ma: 712
+      i_max_ma: 3050
+      basis: "peak cell current = start_peak_ma 550 x 3.3 / (cell_min_v 3.0 x 0.85); continuous worst case is 162 mA x 3.3 / (3.0 x 0.85) = 210 mA"
+      source: "TI TPS63070 datasheet SLVSC58B sec 7.5 IIN,max min 3050 mA average input current limit (https://www.ti.com/lit/pdf/slvsc58). The 2 A IOUT rating only covers VIN or VOUT >= 4.5 V, so 3.0 to 3.3 V has no output-current rating; soft-start limit is ~1 A while PG is low (sec 8.4.4). Theta_JA 63 C/W, but switching loss at 0.6 W out is ~0.1 W, so no thermal entry"
+    - name: bench 3V3 DevKitC V4 AMS1117-3.3 (on USB power)
+      kind: linear
+      vin: 5.25
+      vout: 3.3
+      i_ma: 182
+      i_max_ma: 800
+      theta_ja_c_w: 90
+      tj_max_c: 125
+      ambient_c: 40
+      basis: "worst case: whole bench (ESP32 100 + OLED 40 + HX711 and bridge 12 + overhead 10 = 162 mA from power.loads) run from the DevKit's USB, plus 20 mA estimate for its USB-UART bridge and power LED. Start transient 550 + 20 = 570 mA (71 % of 800 mA, under the 900 mA min current limit) lasts milliseconds"
+      source: "Espressif ESP32-DevKitC V4 schematic U2 = AMS1117-3.3 (https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf); AMS1117 datasheet: 800 mA output, current limit 900 mA min, SOT-223 theta_JA 90 C/W, Tj 125 C continuous (https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf)"
+    - name: charger BQ24074 linear path (USB500)
+      kind: linear
+      vin: 5.25
+      vout: 3.0
+      i_ma: 500
+      i_max_ma: 1500
+      theta_ja_c_w: 44.5
+      tj_max_c: 125
+      ambient_c: 40
+      basis: "upper bound: all USB500 input current (500 mA max) dropped from usb_max_v 5.25 V to cell_min_v 3.0 V = 1.13 W; charge set to battery.charge_ma 400 mA. With the scale on, OUT sits at 4.4 V, so the real loss is lower"
+      source: "TI BQ24074 datasheet (https://www.ti.com/lit/gpn/bq24074): ICHG up to 1.5 A (sec 8.3), USB500 input limit 450-500 mA (sec 8.5), RGT theta_JA 44.5 C/W (sec 8.4), Tj 125 C recommended, thermal regulation at 125 C (sec 8.5)"
 pins: {DATA_PIN: 32, CLOCK_PIN: 33, SDA_PIN: 21, SCL_PIN: 22, TARE: 25, SAMPLE_PIN: 26, CAL: 27}
 # Cartesian part envelopes [width, depth, height, center x, center y, bottom z] mm
 mechanical:
