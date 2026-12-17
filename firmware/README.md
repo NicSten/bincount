@@ -2,7 +2,7 @@
 Regenerate from root with `python tools/headers.py`. In firmware/scale run
 
 ```sh
-g++ -std=c++11 test_host/host_test.cpp -o /tmp/count-test && /tmp/count-test
+g++ -std=c++17 -O1 -Wall -Wextra -Werror -UNDEBUG -Isrc test_host/host_test.cpp -o /tmp/count-test && /tmp/count-test
 pio run
 pio run -t upload && pio device monitor
 ```
