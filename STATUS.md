@@ -7,7 +7,7 @@ Checks mark local deliverables. Open gates are tracked separately.
 - [x] 02 Document ADC evidence and unresolved market pricing · `docs/07-market-research.md`
 - [x] 03 Trace user and derived requirements · `docs/02-requirements.md`
 - [x] 04 Budget bridge and display interfaces · `docs/03-system-design.md`
-- [x] 05 Model landed cost by channel · `bom/bom.csv,docs/05-bom-and-cost.md`
+- [ ] 05 Model landed cost by channel · `bom/bom.csv,docs/05-bom-and-cost.md` (open: the stage also writes this project's file in Deft-Works-Designs/inventory/projects/, which doesn't exist yet)
 - [x] 06 Bound active runtime and charging losses · `docs/04-power-budget.md`
 - [x] 07 Rank release risks and first tests · `docs/06-risks-and-open-questions.md`
 - [x] 08 Simulate quantization and lot variation · `sim/results.csv,assets/demo.gif`
